@@ -71,8 +71,4 @@ python main.py
 * `/ui` - CustomTkinter-based user dashboard.
 * `/utils` - FPDF exporter and dynamic image formatting handlers.
 
----
-
 *Built for the Kaggle Med-Gemma Impact Challenge. For research and evaluation purposes only.*
-
-```
