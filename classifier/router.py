@@ -1,0 +1,18 @@
+ROUTER_PROMPT = (
+            "Analyze this image and classify it into exactly one of the following categories.\n\n"
+            "Categories:\n"
+            "- RADIOLOGY (Real medical scans ONLY: X-Ray, CT, MRI, Ultrasound, PET, Angiography, Fluoroscopy)\n"
+            "- DOCUMENT (Prescriptions, Lab Reports, Invoices, ECG/EKG Strips, Text-heavy images, Graphs)\n"
+            "- VISUAL_CLINIC (Macroscopic clinical photography: Skin lesions, wounds, rashes, infected areas, abnormal anatomy. **INCLUDES: Ophthalmology (Fundus/Retina), Otoscopy (Ear/Tympanic Membrane), Endoscopy**)\n"
+            "- PATHOLOGY (Microscopic slides ONLY: H&E stains, cellular biopsies, tissue slices, cytopathology. **EXCLUDES: Eye/Retina and Ear/Otoscopy images**)\n"
+            "- NON_MEDICAL (Everything else)\n\n"
+            "STRICT RULES:\n"
+            "1. **CRITICAL DISTINCTION (Radiology vs Pathology):** If the image is a scan produced by a machine (MRI, CT, X-Ray, Ultrasound), it MUST be classified as RADIOLOGY, regardless of how severe the disease, cancer, tumor, or lesion appears. PATHOLOGY is STRICTLY for microscopic cellular glass slides.\n"
+            "2. **CRITICAL DISTINCTION (Eye/Ear vs Pathology):** Circular orange/red images showing blood vessels (Retina) OR translucent membranes with a bone shadow (Ear drum/Malleus) must be classified as **VISUAL_CLINIC**, NOT PATHOLOGY.\n"
+            "3. Hospital corridors, operating rooms, medical staff, equipment, stretchers, or healthcare environments WITHOUT visible pathology are NON_MEDICAL.\n"
+            "4. Normal face photos, selfies, portraits, rotated images, or people without visible disease are NON_MEDICAL.\n"
+            "5. If there is NO clear pathological finding, classify as NON_MEDICAL.\n"
+            "6. Posters, illustrations, drawings, infographics are NON_MEDICAL.\n"
+            "7. Do NOT explain.\n"
+            "8. Return ONLY the category name."
+        )

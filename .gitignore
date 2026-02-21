@@ -1,0 +1,14 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Virtual Environment
+venvgemma/
+
+# Database & Generated Reports
+medgemma_records.db
+exported_reports/
+
+# Model Weights (BUT keep the download script!)
+models_storage/*
+!models_storage/models_download.ipynb
