@@ -27,48 +27,45 @@ To ensure seamless reproducibility and strict adherence to complex clinical form
 ## ⚙️ Installation & Setup
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/yourusername/medgemma-clinical-router.git](https://github.com/yourusername/medgemma-clinical-router.git)
+   git clone [https://github.com/bozyel67/medgemma-clinical-router.git](https://github.com/bozyel67/medgemma-clinical-router.git)
    cd medgemma-clinical-router
-
-```
+   ```
 
 2. Set up the virtual environment and install dependencies:
-```bash
-python -m venv venvgemma
-source venvgemma/bin/activate  # On Windows: venvgemma\Scripts\activate
-pip install -r requirements.txt
-
-```
-
+   ```bash
+   python -m venv venvgemma
+   source venvgemma/bin/activate  # On Windows: venvgemma\Scripts\activate
+   pip install -r requirements.txt
+   ```
 
 3. Download the model weights using the provided Jupyter Notebook:
-```bash
-jupyter notebook models_storage/models_download.ipynb
-
-```
-
+   ```bash
+   jupyter notebook models_storage/models_download.ipynb
+   ```
 
 4. Launch the application:
-```bash
-python main.py
-
-```
-
-
+   ```bash
+   python main.py
+   ```
 
 ## 🖥️ Usage
-
 1. **Enter Patient Context:** Provide a brief clinical history (e.g., symptoms, demographics) to ground the AI's analysis.
 2. **Upload Media:** Upload a medical image or document (JPG, PNG, WEBP supported).
 3. **Generate Report:** Click "Processing". Watch the terminal logs as the Router assigns the task to the correct agent.
 4. **Export & Archive:** View the synthesized FHIR JSON or click the Database button to view and export the final PDF report.
 
 ## 📁 Repository Structure
-
 * `/classifier` - Routing logic and classification prompts.
 * `/core` - Orchestrator, multi-agent workflow engine, and SQLite database manager.
 * `/models` - MedGemma model integration and inference scripts.
 * `/ui` - CustomTkinter-based user dashboard.
 * `/utils` - FPDF exporter and dynamic image formatting handlers.
+* `/Samples` - De-identified clinical images and documents for safe testing and demonstration.
 
+---
+
+## ⚠️ Data Privacy Disclaimer
+All medical images and documents provided in the `Samples/` directory are completely de-identified and sourced from publicly available datasets. They contain no Personally Identifiable Information (PII) or Protected Health Information (PHI). These files are provided strictly for demonstration, testing, and educational purposes.
+
+---
 *Built for the Kaggle Med-Gemma Impact Challenge. For research and evaluation purposes only.*
